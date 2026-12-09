@@ -1,0 +1,28 @@
+name: Host API
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: host-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build-test:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        configuration: [Debug, Release]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Build current source and run hardware-free regressions
+        shell: pwsh
+        run: ./scripts/verify-host.ps1 -Configuration ${{ matrix.configuration }}
+      - name: Require tracked sources and bundled binaries to remain unchanged
+        run: git diff --exit-code

@@ -62,12 +62,6 @@
     <Reference Include="CyUSB">
       <HintPath>Resources\CyUSB.dll</HintPath>
     </Reference>
-    <Reference Include="FX3Api">
-      <HintPath>Resources\FX3Api.dll</HintPath>
-    </Reference>
-    <Reference Include="FX3USB">
-      <HintPath>Resources\FX3USB.dll</HintPath>
-    </Reference>
     <Reference Include="RegMapClasses">
       <HintPath>Resources\RegMapClasses.dll</HintPath>
     </Reference>
@@ -85,6 +79,12 @@
     <Reference Include="System.Data.DataSetExtensions" />
     <Reference Include="System.Net.Http" />
     <Reference Include="WindowsBase" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="src\FX3USB\FX3USB.csproj">
+      <Project>{B3478E5F-6B93-45B1-AC02-581910DA3C99}</Project>
+      <Name>FX3USB</Name>
+    </ProjectReference>
   </ItemGroup>
   <ItemGroup>
     <Import Include="Microsoft.VisualBasic" />

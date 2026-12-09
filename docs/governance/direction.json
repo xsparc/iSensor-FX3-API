@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "baseline_commit": "d0d6775c2dc88f533421ec11cfb201a61814f895",
+  "scanned_at": "2026-12-10",
+  "coverage": ["authoritative GitHub inventory", "PR/issue/CI history", "VB and C# projects", "bundled dependencies", "GPIO/PWM helpers", "SPI wire serialization"],
+  "findings": [{
+    "finding": "The legacy API lacks repository CI and hardware-free tests, cannot build without an old targeting pack, and references a prebuilt USB helper.",
+    "source_event_date": "2026-12-10",
+    "citations": ["FX3Api.vbproj", "src/FX3USB/FX3USB.csproj", "README.md", "src/FX3DataStructures.vb"],
+    "confidence": "high",
+    "relevance": "Hardware feature work cannot be evaluated reliably until current source compiles and host protocol logic has regressions.",
+    "direction_alignment": "Restore the existing Windows API foundation without changing the device protocol or flashing hardware.",
+    "opportunity_or_risk": "Stale bundled helper binaries hide source failures; inverted GPIO lookup and missing-value sentinels already disagree with physical-pin semantics.",
+    "engineering_cost": "Locked reference assemblies, source project reference, safe build script, Debug/Release CI and production-assembly regressions.",
+    "disposition": "implement",
+    "roadmap_delta": "Prioritize reproducible host verification and proven PWM fixes before new streaming features.",
+    "verification_needed": "Both build configurations, negative-before-positive host regressions, exact SPI packet bytes, unchanged bundled binaries and hosted CI."
+  }],
+  "overall_recommendation": "Repair and verify the host build and GPIO/PWM foundation.",
+  "evidence_gaps": ["No sensor board, driver installation, physical USB transfer or firmware cross-build is part of host verification."]
+}
