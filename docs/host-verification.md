@@ -18,6 +18,8 @@ The API still targets .NET Framework 4.5.2. The build restores Microsoft's
 under checked-in NuGet locks, so it does not depend on an old machine-wide
 targeting pack. This is build reproducibility, not renewed support for an old
 runtime. Tests run as x86, matching the Release API's existing architecture.
+The explicit NuGet runtime-identifier list normalizes differing Visual Studio
+restore defaults; it does not claim native ARM64 hardware or driver support.
 
 The source project reference replaces the bundled `FX3USB.dll` reference and an
 unnecessary API self-reference. Generated outputs go to ignored `artifacts/`.
