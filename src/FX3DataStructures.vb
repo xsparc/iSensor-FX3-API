@@ -779,9 +779,9 @@ Public Class PinPWMInfo
         'Initial values
         m_FX3GPIONumber = -1
         m_FX3TimerBlock = -1
+        m_IdealFrequency = -1
         m_IdealDutyCycle = -1
         m_RealFrequency = -1
-        m_IdealDutyCycle = -1
         m_RealDutyCycle = -1
     End Sub
 
@@ -893,7 +893,7 @@ Public Class PinList
     ''' <param name="Pin">The pin to get the info for, as an IPinObject</param>
     ''' <returns>The pin info, as PinPWMInfo. Will have -1 for all fields if not found</returns>
     Public Function GetPinPWMInfo(Pin As IPinObject) As PinPWMInfo
-        Return GetPinPWMInfo(Pin.pinConfig)
+        Return GetPinPWMInfo(Pin.pinConfig And &HFFUI)
     End Function
 
     ''' <summary>
@@ -917,7 +917,7 @@ Public Class PinList
     ''' <param name="Pin">The pin to look for (As IPinObject)</param>
     ''' <returns>If the pin is contained in the list</returns>
     Public Overloads Function Contains(Pin As IPinObject) As Boolean
-        Return Me.Contains(Pin.pinConfig)
+        Return Me.Contains(Pin.pinConfig And &HFFUI)
     End Function
 
     ''' <summary>

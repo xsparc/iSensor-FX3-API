@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "dependencies": {
+    ".NETFramework,Version=v4.5.2": {
+      "Microsoft.NETFramework.ReferenceAssemblies.net452": {
+        "type": "Direct",
+        "requested": "[1.0.3, 1.0.3]",
+        "resolved": "1.0.3",
+        "contentHash": "kuFOgilYbs29xENHlqQ6aJYa+t56u+OqHx85P7GYLVlo7HL3nsug9IQY2DoPgkOpZ2xb9btYV2EFK7Enll8S3A=="
+      },
+      "fx3usb": {
+        "type": "Project"
+      }
+    },
+    ".NETFramework,Version=v4.5.2/win": {},
+    ".NETFramework,Version=v4.5.2/win-arm64": {},
+    ".NETFramework,Version=v4.5.2/win-x64": {},
+    ".NETFramework,Version=v4.5.2/win-x86": {}
+  }
+}
